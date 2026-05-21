@@ -32,7 +32,7 @@ export const register = async (req, res) => {
         name,
         email,
         password: hashedPassword,
-        role_id: role_id || 2, // Por defecto rol ID 1 (Pasajer)
+        role_id: role_id || 2, // Por defecto rol ID 2 (Pasajer)
         is_active: true
       }
     });
