@@ -5,6 +5,8 @@ import authRoutes from './routes/auth.routes.js';
 import routeRoutes from './routes/routes.routes.js';
 import stopRoutes from './routes/stops.routes.js';
 import busRoutes from './routes/buses.routes.js';
+import favoritesRoutes from './routes/favorites.routes.js';
+
 
 const app = express();
 
@@ -16,11 +18,16 @@ app.use(morgan('dev'));  // Muestra las peticiones que van llegando en la consol
 // Rutas base de la API
 app.use('/api/auth', authRoutes);
 // Rutas Favoritas Agregadas Por VELEZ
-import favoritesRoutes from './routes/favorites.routes.js';
 
+
+
+//comentar rutas
 app.use('/api/favorites', favoritesRoutes);
+
 app.use('/api/routes', routeRoutes);
+
 app.use('/api/stops', stopRoutes);
+
 app.use('/api/buses', busRoutes);
 
 // Ruta de prueba
