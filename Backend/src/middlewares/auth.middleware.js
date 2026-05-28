@@ -4,7 +4,6 @@ export const checkAuth = (req, res, next) => {
   // 1. Leer el token que viene en los Headers de la petición
   const authHeader = req.headers.authorization;
 
-  // El estándar en las APIs es enviar el token como: "Bearer CHORRO_DE_LETRAS_DEL_TOKEN"
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({ error: 'Acceso denegado. No se proporcionó un token válido.' });
   }
