@@ -2,6 +2,9 @@ import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import authRoutes from './routes/auth.routes.js';
+import routeRoutes from './routes/routes.routes.js';
+import stopRoutes from './routes/stops.routes.js';
+import busRoutes from './routes/buses.routes.js';
 
 const app = express();
 
@@ -12,6 +15,9 @@ app.use(morgan('dev'));  // Muestra las peticiones que van llegando en la consol
 
 // Rutas base de la API
 app.use('/api/auth', authRoutes);
+app.use('/api/routes', routeRoutes);
+app.use('/api/stops', stopRoutes);
+app.use('/api/buses', busRoutes);
 
 // Ruta de prueba
 app.get('/', (req, res) => {
