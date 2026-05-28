@@ -15,6 +15,10 @@ app.use(morgan('dev'));  // Muestra las peticiones que van llegando en la consol
 
 // Rutas base de la API
 app.use('/api/auth', authRoutes);
+// Rutas Favoritas Agregadas Por VELEZ
+import favoritesRoutes from './routes/favorites.routes.js';
+
+app.use('/api/favorites', favoritesRoutes);
 app.use('/api/routes', routeRoutes);
 app.use('/api/stops', stopRoutes);
 app.use('/api/buses', busRoutes);
