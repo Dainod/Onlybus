@@ -12,7 +12,7 @@ import {
   Linking,
 } from "react-native";
 import { useRouter } from "expo-router";
-
+import api from "../../services/api";
 import AuthHeader from "../../components/auth/AuthHeader";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPrimaryButton from "../../components/auth/AuthPrimaryButton";
@@ -28,10 +28,40 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleRegister = () => {
-    // la logica de registro se implementara aqui, como la validacion de campos y la comunicacion con un backend
-  };
+ 
 
+// ...
+
+const handleRegister = async () => {
+  if (!fullName.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
+    alert("Completa todos los campos");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    alert("Las contraseñas no coinciden");
+    return;
+  }
+
+  try {
+    const { data } = await api.post("/auth/register", {
+      name: fullName,
+      email,
+      password,
+    });
+
+    console.log("Registro exitoso:", data);
+    alert("Cuenta creada. Ahora puedes iniciar sesión.");
+
+    router.push("/(auth)/login");
+  } catch (error: any) {
+    console.log(error.response?.data || error);
+    alert(
+      error.response?.data?.error ||
+      "No se pudo crear la cuenta"
+    );
+  }
+};
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor={Colors.surface} />
@@ -112,6 +142,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 24,
     paddingVertical: 32,
+    paddingTop: 0.5,
   },
   card: {
     backgroundColor: "#ffffff",
@@ -129,11 +160,12 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   title: {
+    textAlign: "center",
     fontSize: 26,
     fontWeight: "700",
     color: Colors.text,
     letterSpacing: -0.5,
-    marginBottom: 6,
+    marginBottom: 35,
   },
   subtitle: {
     fontSize: 14,

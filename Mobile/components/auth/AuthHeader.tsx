@@ -27,16 +27,16 @@ export default function AuthHeader({ onHelpPress }: AuthHeaderProps) {
 
 const styles = StyleSheet.create({
   header: {
-    height: 64,
-    flexDirection: "row",
+    height: 110,
+    paddingTop: 65,
     alignItems: "center",
-    paddingHorizontal: 16,
+    paddingHorizontal: 10,
     backgroundColor: Colors.surface,
-    borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
   headerCentered: {
     justifyContent: "center",
+    paddingTop: 68,
   },
   headerSpread: {
     justifyContent: "space-between",
@@ -47,12 +47,15 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   brand: {
-    fontSize: 20,
+    fontSize: 30,
     fontWeight: "700",
     color: Colors.primary,
     letterSpacing: -0.5,
   },
-  helpButton: {
+   helpButton: {
     padding: 4,
+    position: "absolute", // Saca al botón del flujo para no mover el título
+    right: 16,            // Lo coloca a la derecha
+    top: 68,              // Lo alinea verticalmente arriba con la misma altura del título
   },
 });

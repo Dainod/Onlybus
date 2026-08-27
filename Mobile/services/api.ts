@@ -6,5 +6,5 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 });
-
+//192.168.1.10
 export default api;

@@ -1,39 +1,35 @@
+// components/maps/BusMarker.tsx
 import { Marker } from 'react-native-maps';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { BusWithLocation } from './types';
 
-export type Bus = {
-  id: string;
-  latitude: number;
-  longitude: number;
-  routeName?: string;
-};
+interface BusMarkerProps {
+  bus: BusWithLocation;
+}
 
-type Props = {
-  bus: Bus;
-  onPress?: (bus: Bus) => void;
-};
+export function BusMarker({ bus }: BusMarkerProps) {
+  if (bus.latitude === null || bus.longitude === null) return null;
 
-export function BusMarker({ bus, onPress }: Props) {
   return (
     <Marker
       coordinate={{ latitude: bus.latitude, longitude: bus.longitude }}
-      title={bus.routeName ?? 'Bus'}
-      onPress={() => onPress?.(bus)}
+      title={bus.plate}
+      rotation={bus.heading ?? 0}
+      anchor={{ x: 0.5, y: 0.5 }}
+      flat
     >
-      <View style={styles.pin}>
-        <Text style={styles.pinText}>🚌</Text>
-      </View>
+      <View style={styles.busIcon} />
     </Marker>
   );
 }
 
 const styles = StyleSheet.create({
-  pin: {
-    backgroundColor: '#fff',
-    padding: 4,
-    borderRadius: 20,
+  busIcon: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#f59e0b',
     borderWidth: 2,
-    borderColor: '#007AFF',
+    borderColor: '#fff',
   },
-  pinText: { fontSize: 16 },
 });

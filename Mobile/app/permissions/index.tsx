@@ -36,7 +36,7 @@ export default function PermissionsScreen() {
     setTimeout(() => {
       setSaveState("saved");
       setTimeout(() => {
-        router.replace("/(tabs)");
+        router.replace("/(auth)/login");
       }, 600);
     }, 1200);
   };
