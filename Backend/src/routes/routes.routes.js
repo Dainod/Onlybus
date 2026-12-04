@@ -6,17 +6,21 @@ import {
   updateRoute,
   deleteRoute,
   addStopToRoute,
+  removeStopFromRoute,
   getRouteDetails
 } from '../controllers/routes.controller.js';
+import { checkAdmin } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
+// Lectura pública (app móvil). Escritura solo para administradores.
 router.get('/', getRoutes);
-router.post('/', createRoute);
+router.post('/', checkAdmin, createRoute);
 router.get('/:id', getRouteById);
-router.put('/:id', updateRoute);
-router.delete('/:id', deleteRoute);
-router.post('/:id/stops', addStopToRoute);
+router.put('/:id', checkAdmin, updateRoute);
+router.delete('/:id', checkAdmin, deleteRoute);
+router.post('/:id/stops', checkAdmin, addStopToRoute);
+router.delete('/:id/stops/:stopId', checkAdmin, removeStopFromRoute);
 router.get('/:id/details', getRouteDetails);
 
 export default router;

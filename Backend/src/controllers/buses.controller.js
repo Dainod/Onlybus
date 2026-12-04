@@ -1,4 +1,5 @@
 import prisma from '../db/prisma.js';
+import { logAudit } from '../utils/audit.js';
 
 // ==========================================
 // ASIGNAR BUS A UNA RUTA (Tarea 1.4)
@@ -32,6 +33,12 @@ export const assignBusToRoute = async (req, res) => {
       }
     });
 
+    await logAudit(req, {
+      table: 'bus_routes',
+      recordId: assignment.id,
+      action: 'CREATE',
+      description: `Bus ${bus.plate} asignado a la ruta "${route.name}".`
+    });
     res.status(201).json({ message: 'Bus asignado a la ruta exitosamente.', assignment });
   } catch (error) {
     if (error.code === 'P2002') {

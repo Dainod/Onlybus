@@ -1,0 +1,145 @@
+/* ---------- Tarjeta de perfil ---------- */
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  color: var(--color-surface);
+  background:
+    radial-gradient(circle at 95% 0%, color-mix(in srgb, var(--color-secondary-container) 30%, transparent), transparent 40%),
+    linear-gradient(120deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 60%, var(--color-text)));
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.profile-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-surface) 20%, transparent);
+}
+
+.profile-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.profile-card__name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.profile-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.profile-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-surface) 14%, transparent);
+}
+
+/* ---------- Medidor de seguridad de contraseña ---------- */
+.strength {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-top: calc(var(--spacing-xs) * -1);
+}
+
+.strength__meter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.strength__bar {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--color-border);
+  transition: background 0.25s;
+}
+
+.strength__bar.is-on {
+  background: var(--strength-color);
+}
+
+.strength__label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--strength-color);
+}
+
+.strength__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 4px var(--spacing-md);
+}
+
+.strength__checks li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.strength__checks li.is-ok {
+  color: var(--color-success);
+}
+
+/* ---------- Información de sesión ---------- */
+.session-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.session-list li {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+  color: var(--color-text-secondary);
+}
+
+.session-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+@media (max-width: 700px) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-card__meta {
+    justify-content: center;
+  }
+}

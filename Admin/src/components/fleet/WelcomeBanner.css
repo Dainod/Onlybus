@@ -1,0 +1,109 @@
+.welcome {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  color: var(--color-surface);
+  background:
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--color-secondary-container) 30%, transparent), transparent 35%),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--color-primary-container) 90%, transparent), transparent 55%),
+    linear-gradient(120deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 60%, var(--color-text)));
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.welcome__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: 640px;
+}
+
+.welcome__eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+
+.welcome__title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.welcome__text {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+}
+
+.welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.welcome__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 22%, transparent);
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.welcome__action:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.welcome__arrow {
+  transition: transform 0.15s;
+}
+
+.welcome__action:hover .welcome__arrow {
+  transform: translateX(3px);
+}
+
+.welcome__art {
+  position: absolute;
+  right: 4%;
+  bottom: -30px;
+  color: color-mix(in srgb, var(--color-surface) 14%, transparent);
+  transform: rotate(-8deg);
+  animation: drive 6s ease-in-out infinite;
+}
+
+@keyframes drive {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateX(0);
+  }
+  50% {
+    transform: rotate(-8deg) translateX(-14px);
+  }
+}
+
+@media (max-width: 900px) {
+  .welcome__art {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome__art {
+    animation: none;
+  }
+}

@@ -1,12 +1,13 @@
 import prisma from '../db/prisma.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { ROLES } from '../constants/roles.js';
 
 // ==========================================
 // REGISTRO DE USUARIOS
 // ==========================================
 export const register = async (req, res) => {
-  const { name, email, password, role_id } = req.body;
+  const { name, email, password } = req.body;
 
   try {
     if (!name || !email || !password) {
@@ -32,7 +33,9 @@ export const register = async (req, res) => {
         name,
         email,
         password: hashedPassword,
-        role_id: role_id || 2, // Por defecto rol ID 2 (Pasajer)
+        // El registro público siempre crea Pasajeros: el rol nunca se acepta desde el cliente.
+        // Los administradores se promueven desde el Dashboard.
+        role_id: ROLES.PASSENGER,
         is_active: true
       }
     });
@@ -78,7 +81,8 @@ export const login = async (req, res) => {
     const token = jwt.sign(
       { id: user.id, role_id: user.role_id },
       process.env.JWT_SECRET,
-      { expiresIn: '30d' } // Expira en 30 días, ideal para la app móvil
+      // Pasajeros: 30 días, ideal para la app móvil. Admins: sesión corta para el Dashboard web.
+      { expiresIn: user.role_id === ROLES.ADMIN ? '8h' : '30d' }
     );
 
     res.status(200).json({

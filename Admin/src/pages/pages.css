@@ -1,0 +1,242 @@
+/* ---------- Login ---------- */
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--color-background);
+}
+
+.login__hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl) 8%;
+  color: var(--color-surface);
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--color-secondary-container) 35%, transparent), transparent 40%),
+    radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--color-primary-container) 80%, transparent), transparent 50%),
+    linear-gradient(150deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 55%, var(--color-text)));
+}
+
+.login__logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+
+.login__hero-title {
+  max-width: 460px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.login__hero-text {
+  max-width: 440px;
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+}
+
+.login__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.login__features li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 20%, transparent);
+}
+
+.login__panel {
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-lg);
+}
+
+.login__card {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.login__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login__title {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.login__submit {
+  height: 46px;
+}
+
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login__hero {
+    display: none;
+  }
+}
+
+/* ---------- Split (tabla + panel de detalle) ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.toolbar .field {
+  min-width: 200px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.stop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stop-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stop-list__order {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: var(--font-size-xs);
+}
+
+.stop-list__name {
+  flex: 1;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.user-cell__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.user-cell__avatar.is-admin {
+  color: var(--color-surface);
+  background: linear-gradient(135deg, var(--color-primary-container), var(--color-secondary));
+}
+
+.report-note {
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.report-recipients {
+  margin-top: 6px;
+}
+
+.recipient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 999px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.recipient-chip button {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.recipient-chip button:hover {
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.not-found {
+  display: grid;
+  place-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  text-align: center;
+}

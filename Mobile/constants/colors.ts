@@ -32,4 +32,9 @@ export const Colors = {
   border: "#E1E7F2",
 
   outline: Brand.haze,
+
+  // Estados (los usan el panel de administración y los gráficos)
+  success: "#16A34A",
+  warning: "#F59E0B",
+  danger: "#DC2626",
 };

@@ -1,4 +1,5 @@
 import prisma from '../db/prisma.js';
+import { logAudit } from '../utils/audit.js';
 
 // ==========================================
 // LISTAR TODAS LAS PARADAS
@@ -35,6 +36,7 @@ export const createStop = async (req, res) => {
       }
     });
 
+    await logAudit(req, { table: 'stops', recordId: stop.id, action: 'CREATE', description: `Parada "${name}" creada.` });
     res.status(201).json({ message: 'Parada creada exitosamente.', stop });
   } catch (error) {
     console.error('Error al crear parada:', error);
@@ -86,6 +88,7 @@ export const updateStop = async (req, res) => {
       }
     });
 
+    await logAudit(req, { table: 'stops', recordId: stop.id, action: 'UPDATE', description: `Parada "${stop.name}" actualizada.` });
     res.status(200).json({ message: 'Parada actualizada exitosamente.', stop });
   } catch (error) {
     console.error('Error al actualizar parada:', error);
@@ -106,6 +109,7 @@ export const deleteStop = async (req, res) => {
     }
 
     await prisma.stops.delete({ where: { id: parseInt(id) } });
+    await logAudit(req, { table: 'stops', recordId: exists.id, action: 'DELETE', description: `Parada "${exists.name}" eliminada.` });
 
     res.status(200).json({ message: 'Parada eliminada exitosamente.' });
   } catch (error) {

@@ -1,0 +1,98 @@
+/*
+ * Todos los colores, radios y espaciados vienen de variables CSS generadas
+ * por src/theme/applyTheme.ts a partir de Mobile/constants (colors.ts y theme.ts).
+ * No escribir colores directamente en los estilos.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+:root {
+  /* Sombras derivadas del color de texto del tema */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-text) 5%, transparent),
+    0 2px 8px color-mix(in srgb, var(--color-text) 4%, transparent);
+  --shadow-md: 0 10px 28px color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-primary-container) 7%, transparent), transparent 40%),
+    var(--color-background);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.muted {
+  color: var(--color-text-secondary);
+}
+
+.row--nowrap {
+  flex-wrap: nowrap !important;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+@media (max-width: 1100px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

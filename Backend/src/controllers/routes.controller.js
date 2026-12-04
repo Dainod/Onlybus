@@ -1,4 +1,5 @@
 import prisma from '../db/prisma.js';
+import { logAudit } from '../utils/audit.js';
 
 // ==========================================
 // LISTAR TODAS LAS RUTAS
@@ -36,6 +37,7 @@ export const createRoute = async (req, res) => {
       data: { name, description }
     });
 
+    await logAudit(req, { table: 'routes', recordId: route.id, action: 'CREATE', description: `Ruta "${name}" creada.` });
     res.status(201).json({ message: 'Ruta creada exitosamente.', route });
   } catch (error) {
     console.error('Error al crear ruta:', error);
@@ -92,6 +94,7 @@ export const updateRoute = async (req, res) => {
       }
     });
 
+    await logAudit(req, { table: 'routes', recordId: route.id, action: 'UPDATE', description: `Ruta "${route.name}" actualizada.` });
     res.status(200).json({ message: 'Ruta actualizada exitosamente.', route });
   } catch (error) {
     console.error('Error al actualizar ruta:', error);
@@ -112,6 +115,7 @@ export const deleteRoute = async (req, res) => {
     }
 
     await prisma.routes.delete({ where: { id: parseInt(id) } });
+    await logAudit(req, { table: 'routes', recordId: exists.id, action: 'DELETE', description: `Ruta "${exists.name}" eliminada.` });
 
     res.status(200).json({ message: 'Ruta eliminada exitosamente.' });
   } catch (error) {
@@ -151,6 +155,12 @@ export const addStopToRoute = async (req, res) => {
       include: { stops: true }
     });
 
+    await logAudit(req, {
+      table: 'route_stops',
+      recordId: routeStop.id,
+      action: 'CREATE',
+      description: `Parada "${stop.name}" agregada a la ruta "${route.name}" (orden ${stop_order}).`
+    });
     res.status(201).json({ message: 'Parada agregada a la ruta exitosamente.', routeStop });
   } catch (error) {
     if (error.code === 'P2002') {
@@ -158,6 +168,38 @@ export const addStopToRoute = async (req, res) => {
     }
     console.error('Error al agregar parada a ruta:', error);
     res.status(500).json({ error: 'Error interno del servidor al agregar parada.' });
+  }
+};
+
+// ==========================================
+// QUITAR PARADA DE UNA RUTA
+// ==========================================
+export const removeStopFromRoute = async (req, res) => {
+  const route_id = parseInt(req.params.id);
+  const stop_id = parseInt(req.params.stopId);
+
+  try {
+    const routeStop = await prisma.route_stops.findUnique({
+      where: { route_id_stop_id: { route_id, stop_id } },
+      include: { stops: true, routes: true }
+    });
+
+    if (!routeStop) {
+      return res.status(404).json({ error: 'La parada no pertenece a esta ruta.' });
+    }
+
+    await prisma.route_stops.delete({ where: { id: routeStop.id } });
+    await logAudit(req, {
+      table: 'route_stops',
+      recordId: routeStop.id,
+      action: 'DELETE',
+      description: `Parada "${routeStop.stops.name}" retirada de la ruta "${routeStop.routes.name}".`
+    });
+
+    res.status(200).json({ message: 'Parada retirada de la ruta exitosamente.' });
+  } catch (error) {
+    console.error('Error al quitar parada de ruta:', error);
+    res.status(500).json({ error: 'Error interno del servidor al quitar parada.' });
   }
 };
 // GET /api/routes/:id/details
