@@ -8,7 +8,6 @@ import {
   SafeAreaView,
   StatusBar,
   KeyboardAvoidingView,
-  Platform,
   Linking,
 } from "react-native";
 import { useRouter } from "expo-router";
@@ -19,6 +18,7 @@ import AuthPrimaryButton from "../../components/auth/AuthPrimaryButton";
 import AuthTermsText from "../../components/auth/AuthTermsText";
 import AuthFooterLink from "../../components/auth/AuthFooterLink";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -69,7 +69,7 @@ const handleRegister = async () => {
 
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
       >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.card}>
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   title: {
     textAlign: "center",
     fontSize: 26,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
     color: Colors.text,
     letterSpacing: -0.5,
     marginBottom: 35,

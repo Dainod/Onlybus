@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 interface AuthTextFieldProps {
   label: string;
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 12,
-    fontWeight: "500",
+    fontFamily: Fonts.medium,
     color: Colors.textSecondary,
     marginBottom: 6,
     marginLeft: 4,

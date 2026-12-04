@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     borderWidth: 4,
-    borderColor: '#1a73e8',
+    borderColor: '#1763E0',
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#1a73e8',
+    backgroundColor: '#1763E0',
   },
   dotInactive: {
     width: 24,

@@ -77,7 +77,7 @@ export const login = async (req, res) => {
     // Generar Token JWT
     const token = jwt.sign(
       { id: user.id, role_id: user.role_id },
-      process.env.JWT_SECRET || 'firma_secreta_onlybus_2026',
+      process.env.JWT_SECRET,
       { expiresIn: '30d' } // Expira en 30 días, ideal para la app móvil
     );
 

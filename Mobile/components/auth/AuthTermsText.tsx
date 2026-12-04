@@ -2,6 +2,7 @@
 import React from "react";
 import { Text, StyleSheet } from "react-native";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 interface AuthTermsTextProps {
   onTermsPress?: () => void;
@@ -34,6 +35,6 @@ const styles = StyleSheet.create({
   },
   link: {
     color: Colors.primary,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
   },
 });

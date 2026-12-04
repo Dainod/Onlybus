@@ -41,7 +41,7 @@ export const getFavorites = async (req, res) => {
     const favorites = await prisma.favorites.findMany({
       where: { user_id },
       include: { routes: { select: { id: true, name: true } } },
-      orderBy: { created_at: 'desc' }
+      orderBy: { id: 'desc' } // la tabla favorites no tiene created_at
     });
 
     return res.status(200).json({ ok: true, total: favorites.length, data: favorites });

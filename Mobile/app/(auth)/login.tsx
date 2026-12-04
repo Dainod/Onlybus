@@ -1,4 +1,5 @@
 import api from "../../services/api";
+import { saveSession } from "../../services/session";
 import React, { useState } from "react";
 import {
   View,
@@ -9,7 +10,6 @@ import {
   SafeAreaView,
   StatusBar,
   KeyboardAvoidingView,
-  Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
 
@@ -21,6 +21,7 @@ import AuthDivider from "../../components/auth/AuthDivider";
 import GoogleButton from "../../components/auth/GoogleButton";
 import AuthFooterLink from "../../components/auth/AuthFooterLink";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -42,11 +43,9 @@ const handleLogin = async () => {
 
     console.log("Login exitoso:", data);
 
-    alert(`Bienvenido ${data.user.name}`);
+    await saveSession(data.token, data.user);
 
-  
-    // Más adelante guardaremos el token
-    // await AsyncStorage.setItem("token", data.token);
+    alert(`Bienvenido ${data.user.name}`);
 
     router.replace("/(tabs)");
 
@@ -71,7 +70,7 @@ const handleLogin = async () => {
 
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
       >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <AuthHero />
@@ -141,7 +140,7 @@ const styles = StyleSheet.create({
   },
   forgotPasswordText: {
     fontSize: 12,
-    fontWeight: "500",
+    fontFamily: Fonts.medium,
     color: Colors.primary,
   },
   actions: {
