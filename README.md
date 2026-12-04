@@ -87,3 +87,38 @@ El sistema GPS permite:
 ```bash
 npm install express prisma @prisma/client pg
 npm install bcryptjs jsonwebtoken dotenv cors morgan socket.io node-cron
+```
+
+---
+
+## 🚀 Cómo correr el proyecto
+
+### Backend (`Backend/`)
+1. Copia `Backend/.env.example` como `Backend/.env` y completa `DATABASE_URL` y `JWT_SECRET`.
+2. Instala y prepara la base de datos:
+   ```bash
+   cd Backend
+   npm install
+   npx prisma db push        # crea/actualiza las tablas
+   npx prisma generate
+   npm run seed:routes       # carga las rutas reales C4-023 y R1 1614
+   npm run dev
+   ```
+3. Comentarios enviados desde la app: `npm run feedback`.
+
+### App móvil (`Mobile/`)
+1. Copia `Mobile/.env.local.example` como `Mobile/.env.local` y pon la clave de Google Maps (pídesela al dueño del proyecto).
+2. En `Mobile/constants/config.ts` cambia la IP por la de tu PC en la red Wi-Fi (o usa el backend en la nube).
+3. Instala y ejecuta en un emulador o celular Android:
+   ```bash
+   cd Mobile
+   npm install
+   npx expo run:android      # la primera vez (compila la app de desarrollo)
+   npx expo start --dev-client
+   ```
+
+> La carpeta `Mobile/android` se genera sola con `npx expo prebuild`: no la edites a mano.
+
+### En la nube
+- Backend: Render (`render.yaml`), base de datos en Neon.
+- APK de prueba: ver la sección **Releases** del repositorio.

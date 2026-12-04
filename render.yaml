@@ -1,0 +1,23 @@
+# Despliegue del backend de OnlyBus en Render (https://render.com)
+# Render lee este archivo al crear un "Blueprint" desde el repositorio.
+services:
+  - type: web
+    name: onlybus-api
+    runtime: node
+    plan: free
+    rootDir: Backend
+    # prisma está en devDependencies: se incluye para poder generar el cliente
+    buildCommand: npm ci --include=dev && npx prisma generate
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Cadena de conexión de Neon (se pega a mano en el panel de Render)
+      - key: DATABASE_URL
+        sync: false
+      # Render genera una clave aleatoria y segura
+      - key: JWT_SECRET
+        generateValue: true

@@ -40,8 +40,15 @@ CREATE TABLE routes (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    -- Recorrido real por las calles en formato "encoded polyline" de Google.
+    -- NULL = la app dibuja la ruta en línea recta entre paradas.
+    path TEXT
 );
+
+-- Si tu base ya existía antes de este cambio (29/11/2026), ejecuta:
+-- ALTER TABLE routes ADD COLUMN path TEXT;
+-- y luego en Backend/: npx prisma generate
 
 -- =========================
 -- STOPS
