@@ -2,6 +2,7 @@
 import React from "react";
 import { View, Text, Image, StyleSheet } from "react-native";
 import { Colors } from "@/constants/colors"; // Usando alias
+import { Fonts } from "../../constants/fonts";
 
 interface PermissionsBannerProps {
   imageSource?: any;
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
   eyebrow: {
     color: "#ffffff",
     fontSize: 12,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
     letterSpacing: 1.5,
     textTransform: "uppercase",
     marginBottom: 4,
@@ -66,6 +67,6 @@ const styles = StyleSheet.create({
   title: {
     color: "#ffffff",
     fontSize: 20,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
   },
 });

@@ -3,6 +3,7 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 interface AuthHeroProps {
   title?: string;
@@ -33,14 +34,14 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: "rgba(26,115,232,0.08)",
+    backgroundColor: "rgba(23,99,224,0.08)",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 20,
   },
   title: {
     fontSize: 28,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
     color: Colors.text,
     letterSpacing: -0.5,
     marginBottom: 8,

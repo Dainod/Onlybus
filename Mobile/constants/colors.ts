@@ -1,19 +1,35 @@
-export const Colors = {
-  primary: "#005BBF",
-  primaryContainer: "#1A73E8",
+// constants/colors.ts
+// Paleta de marca OnlyBus (propuesta de logo v1)
+//   Azul ruta #1763E0 · Noche #0B1530 · Farol #FFC531 · Neblina #F4F7FC
+export const Brand = {
+  blue: "#1763E0",   // Azul ruta
+  night: "#0B1530",  // Noche
+  lamp: "#FFC531",   // Farol
+  mist: "#F4F7FC",   // Neblina
+  slate: "#4A5878",  // texto secundario
+  haze: "#C9D3EA",   // bordes suaves
+};
 
-  secondary: "#006E2C",
+// Colores del tema claro. Las pantallas de bienvenida, permisos y login
+// usan esta paleta fija; las pestañas usan useTheme() (claro/oscuro).
+export const Colors = {
+  primary: Brand.blue,
+  primaryContainer: Brand.blue,
+
+  secondary: "#0F8A4B",
   secondaryContainer: "#86F898",
 
-  background: "#F7F9FF",
+  accent: Brand.lamp,
+
+  background: Brand.mist,
 
   surface: "#FFFFFF",
 
-  text: "#181C20",
+  text: Brand.night,
 
-  textSecondary: "#5F6675",
+  textSecondary: Brand.slate,
 
-  border: "#DFE3E8",
+  border: "#E1E7F2",
 
-  outline: "#C1C6D6",
+  outline: Brand.haze,
 };

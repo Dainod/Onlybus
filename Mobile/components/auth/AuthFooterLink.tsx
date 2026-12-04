@@ -2,6 +2,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 interface AuthFooterLinkProps {
   question?: string;
@@ -38,6 +39,6 @@ const styles = StyleSheet.create({
   },
   action: {
     color: Colors.primary,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
   },
 });

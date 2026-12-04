@@ -2,6 +2,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 interface AuthDividerProps {
   label?: string;
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
   label: {
     marginHorizontal: 16,
     fontSize: 11,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
     color: Colors.outline,
   },
 });

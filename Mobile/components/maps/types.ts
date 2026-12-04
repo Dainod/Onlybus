@@ -1,4 +1,5 @@
 // components/maps/types.ts
+import { decodePolyline, distanceMeters, type LatLng } from './polyline';
 
 // ---------- Shapes tal como las devuelve el backend real ----------
 
@@ -23,6 +24,7 @@ export interface RouteDetailRaw {
   name: string;
   description: string | null;
   created_at: string;
+  path?: string | null; // recorrido real por las calles (encoded polyline); null = en recta
   route_stops: RouteStopRaw[]; // ya viene ordenado por stop_order (orderBy en el controller)
 }
 
@@ -67,6 +69,10 @@ export interface Route {
   name: string;
   description: string | null;
   stops: Stop[];
+  // Recorrido real por las calles. Si la ruta no lo tiene, se usan las paradas en recta.
+  path: LatLng[] | null;
+  // Ruta circular: termina donde empezó (la primera parada es origen y destino)
+  circular: boolean;
 }
 
 export interface RouteSummary {
@@ -89,10 +95,21 @@ export interface BusWithLocation {
 // ---------- Mappers: Raw (backend) -> Clean (UI) ----------
 
 export function mapRouteDetail(raw: RouteDetailRaw): Route {
+  let path: LatLng[] | null = null;
+  try {
+    path = raw.path ? decodePolyline(raw.path) : null;
+  } catch {
+    path = null; // recorrido dañado: se dibuja en recta
+  }
+  const circular =
+    !!path && path.length > 2 && distanceMeters(path[0], path[path.length - 1]) < 150;
+
   return {
     id: raw.id,
     name: raw.name,
     description: raw.description,
+    path,
+    circular,
     stops: raw.route_stops
       .slice()
       .sort((a, b) => a.stop_order - b.stop_order)

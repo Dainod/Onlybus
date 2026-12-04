@@ -4,19 +4,25 @@ import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import Animated, { useAnimatedStyle, interpolate, Extrapolation } from 'react-native-reanimated';
 import { FontAwesome6 } from '@expo/vector-icons';
 import type { RouteSummary } from './types';
+import { useTheme, type ThemeColors } from '@/contexts/ThemeContext';
+import { Fonts } from '@/constants/fonts';
+import { RouteRowSkeleton } from '@/components/ui/Skeleton';
 
 type Props = {
   routes: RouteSummary[];
   selectedRouteId: number | null;
   onSelectRoute: (routeId: number) => void;
+  loading?: boolean;
 };
 
 const COLLAPSED_SNAP = 60;
 const EXPANDED_SNAP = '45%';
 
 export const RouteBottomSheet = forwardRef<BottomSheet, Props>(
-  ({ routes, selectedRouteId, onSelectRoute }, ref) => {
+  ({ routes, selectedRouteId, onSelectRoute, loading }, ref) => {
     const snapPoints = useMemo(() => [COLLAPSED_SNAP, EXPANDED_SNAP], []);
+    const { colors, isDark } = useTheme();
+    const styles = useMemo(() => makeStyles(colors, isDark), [colors, isDark]);
 
     const internalRef = useRef<BottomSheet>(null);
     useImperativeHandle(ref, () => internalRef.current as BottomSheet);
@@ -39,7 +45,7 @@ export const RouteBottomSheet = forwardRef<BottomSheet, Props>(
             <FontAwesome6
               name={isExpanded ? 'chevron-down' : 'chevron-up'}
               size={14}
-              color="#5f6368"
+              color={isDark ? '#0B1530' : colors.onPrimary}
             />
           </View>
         </TouchableOpacity>
@@ -97,7 +103,9 @@ export const RouteBottomSheet = forwardRef<BottomSheet, Props>(
             </TouchableOpacity>
           )}
           ListHeaderComponent={<Text style={styles.title}>Últimas rutas usadas</Text>}
-          ListEmptyComponent={<Text style={styles.empty}>No hay rutas todavía</Text>}
+          ListEmptyComponent={
+            loading ? <RouteRowSkeleton /> : <Text style={styles.empty}>No hay rutas todavía</Text>
+          }
           contentContainerStyle={styles.containerContent}
         />
       </BottomSheet>
@@ -107,7 +115,8 @@ export const RouteBottomSheet = forwardRef<BottomSheet, Props>(
 
 RouteBottomSheet.displayName = 'RouteBottomSheet';
 
-const styles = StyleSheet.create({
+// Botón de últimas rutas: azul ruta en modo claro, amarillo Farol en modo oscuro
+const makeStyles = (c: ThemeColors, isDark: boolean) => StyleSheet.create({
   bottomSheetContainer: {
     pointerEvents: 'box-none',
   },
@@ -123,7 +132,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#f1f3f4',
+    backgroundColor: isDark ? c.accent : c.primary,
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 3,
@@ -134,7 +143,7 @@ const styles = StyleSheet.create({
   },
   animatedCardBackground: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'white',
+    backgroundColor: c.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
@@ -143,18 +152,21 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 24,
   },
-  title: { fontSize: 18, fontWeight: '700', marginBottom: 12 },
+  title: { fontSize: 18, fontFamily: Fonts.extrabold, color: c.text, marginBottom: 12 },
   routeItem: {
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: c.border,
+    paddingHorizontal: 8,
+    borderRadius: 10,
   },
-  routeItemSelected: { backgroundColor: '#E6F0FF' },
-  routeName: { fontSize: 16, fontWeight: '500' },
+  routeItemSelected: { backgroundColor: c.primarySoft },
+  routeName: { fontSize: 16, fontFamily: Fonts.semibold, color: c.text },
   empty: {
     textAlign: 'center',
     marginTop: 40,
-    color: '#999',
+    color: c.textSecondary,
+    fontFamily: Fonts.regular,
     paddingVertical: 20,
   },
 });

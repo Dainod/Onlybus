@@ -1,24 +1,23 @@
 // components/maps/RoutePolyline.tsx
 import { Polyline } from 'react-native-maps';
-import { Stop } from './types';
+import type { LatLng } from './polyline';
 
 interface RoutePolylineProps {
-  stops: Stop[];
+  coordinates: LatLng[]; // recorrido real o, si no existe, las paradas en orden
   color?: string;
   width?: number;
 }
 
-export function RoutePolyline({ stops, color = '#2563eb', width = 4 }: RoutePolylineProps) {
-  if (stops.length < 2) return null;
+export function RoutePolyline({ coordinates, color = '#1763E0', width = 4 }: RoutePolylineProps) {
+  if (coordinates.length < 2) return null;
 
   return (
     <Polyline
-      coordinates={stops.map((s) => ({
-        latitude: s.latitude,
-        longitude: s.longitude,
-      }))}
+      coordinates={coordinates}
       strokeColor={color}
       strokeWidth={width}
+      lineCap="round"
+      lineJoin="round"
     />
   );
 }

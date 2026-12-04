@@ -3,6 +3,7 @@ import React from "react";
 import { TouchableOpacity, Text, StyleSheet } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 interface GoogleButtonProps {
   label?: string;
@@ -37,6 +38,6 @@ const styles = StyleSheet.create({
   buttonText: {
     color: Colors.text,
     fontSize: 16,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
   },
 });

@@ -3,11 +3,13 @@ import React from "react";
 import { TouchableOpacity, Text, ActivityIndicator, StyleSheet } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 type FinishButtonState = "idle" | "saving" | "saved";
 
 interface FinishButtonProps {
   state?: FinishButtonState;
+  disabled?: boolean;
   onPress?: () => void;
 }
 
@@ -17,25 +19,26 @@ const LABELS: Record<FinishButtonState, string> = {
   saved: "Configuración Guardada",
 };
 
-export default function FinishButton({ state = "idle", onPress }: FinishButtonProps) {
+export default function FinishButton({ state = "idle", disabled = false, onPress }: FinishButtonProps) {
   const isSaved = state === "saved";
   const isSaving = state === "saving";
 
   return (
     <TouchableOpacity
-      style={[styles.button, isSaved && styles.buttonSaved]}
+      style={[styles.button, isSaved && styles.buttonSaved, disabled && styles.buttonDisabled]}
       onPress={onPress}
-      disabled={isSaving || isSaved}
+      disabled={disabled || isSaving || isSaved}
       activeOpacity={0.85}
+      accessibilityState={{ disabled: disabled || isSaving || isSaved }}
     >
-      <Text style={styles.buttonText}>{LABELS[state]}</Text>
+      <Text style={[styles.buttonText, disabled && styles.textDisabled]}>{LABELS[state]}</Text>
       {isSaving ? (
         <ActivityIndicator size="small" color="#ffffff" />
       ) : (
         <MaterialIcons
-          name={isSaved ? "done-all" : "check-circle"}
+          name={isSaved ? "done-all" : disabled ? "lock" : "check-circle"}
           size={20}
-          color="#ffffff"
+          color={disabled ? Colors.textSecondary : "#ffffff"}
         />
       )}
     </TouchableOpacity>
@@ -61,9 +64,17 @@ const styles = StyleSheet.create({
   buttonSaved: {
     backgroundColor: Colors.secondary,
   },
+  buttonDisabled: {
+    backgroundColor: Colors.border,
+    shadowOpacity: 0,
+    elevation: 0,
+  },
   buttonText: {
     color: "#ffffff",
     fontSize: 16,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
+  },
+  textDisabled: {
+    color: Colors.textSecondary,
   },
 });

@@ -1,14 +1,14 @@
 // components/onboarding/Header.tsx
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
+import { View, StyleSheet } from "react-native";
 import { Colors } from "../../constants/colors";
+import { Logo } from "../brand/Logo";
+import { Fonts } from "../../constants/fonts";
 
 export default function Header() {
   return (
     <View style={styles.header}>
-      <MaterialIcons name="directions-bus" size={32} color={Colors.primary} />
-      <Text style={styles.brand}>OnlyBus</Text>
+      <Logo size={30} />
     </View>
   );
 }
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   },
   brand: {
     fontSize: 28,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
     color: Colors.primary,
     letterSpacing: -0.5,
   },

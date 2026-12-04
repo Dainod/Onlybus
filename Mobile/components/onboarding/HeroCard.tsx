@@ -3,6 +3,7 @@ import React from "react";
 import { View, Text, Image, StyleSheet } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "../../constants/colors";
+import { Fonts } from "../../constants/fonts";
 
 // Ajusta esta ruta según dónde termine viviendo este archivo
 const busImage = require("../../assets/images/onboarding/BusOnly.png");
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
   liveTagText: {
     color: Colors.surface,
     fontSize: 10,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
     letterSpacing: 0.5,
   },
   cardBody: {
@@ -103,7 +104,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
     color: Colors.text,
   },
   cardSubtitle: {
@@ -132,7 +133,7 @@ const styles = StyleSheet.create({
   },
   floatingChipText: {
     fontSize: 12,
-    fontWeight: "500",
+    fontFamily: Fonts.medium,
     color: Colors.secondary,
   },
 });
