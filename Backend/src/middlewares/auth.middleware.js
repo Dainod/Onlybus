@@ -16,7 +16,7 @@ export const checkAuth = (req, res, next) => {
   try {
     // Verificar que el token sea legítimo y no haya expirado
     // Si es falso o expirado, jwt.verify lanza una excepción y cae al catch
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'firma_secreta_onlybus_2026');
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // Inyectar los datos del usuario en req.user para que los controladores los usen
     // Así no hay que pedirle el ID al cliente, se lee directo del token

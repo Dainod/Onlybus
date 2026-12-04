@@ -5,7 +5,8 @@ import {
   getRouteById,
   updateRoute,
   deleteRoute,
-  addStopToRoute
+  addStopToRoute,
+  getRouteDetails
 } from '../controllers/routes.controller.js';
 
 const router = Router();
@@ -16,5 +17,6 @@ router.get('/:id', getRouteById);
 router.put('/:id', updateRoute);
 router.delete('/:id', deleteRoute);
 router.post('/:id/stops', addStopToRoute);
+router.get('/:id/details', getRouteDetails);
 
 export default router;

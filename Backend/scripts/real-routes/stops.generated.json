@@ -1,0 +1,448 @@
+{
+  "C4-023": [
+    {
+      "name": "Estación Ayurá",
+      "query": "Calle 85 #42-79, Itagüí, Antioquia",
+      "latitude": 6.187384199999999,
+      "longitude": -75.5863346,
+      "found": "Cl. 85 #42-79, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Centro de la Moda",
+      "query": "Centro de la Moda Itagüí",
+      "latitude": 6.188158199999999,
+      "longitude": -75.5967936,
+      "found": "El Centro de la Moda Itagüí — Via de la moda, Centro de la moda, Cra. 52D #81-08, Santa Maria II, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Calle 77A # 50-24",
+      "query": "Calle 77A #50-24, Itagüí, Antioquia",
+      "latitude": 6.185733,
+      "longitude": -75.594364,
+      "found": "Cl. 77A # 50-24, Santa Maria, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 50 # 75-1",
+      "query": "Carrera 50 #75-1, Itagüí, Antioquia",
+      "latitude": 6.184272699999999,
+      "longitude": -75.5953301,
+      "found": "Cra. 50 #75-1, El Carmelo, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Calle 72",
+      "query": "Carrera 50 con Calle 72, Itagüí, Antioquia",
+      "latitude": 6.1822884,
+      "longitude": -75.5969564,
+      "found": "Cl. 72 & Cra. 50, El Carmelo, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "GEOMETRIC_CENTER"
+    },
+    {
+      "name": "Canalización",
+      "query": "Carrera 48 #72-15, Itagüí, Antioquia",
+      "latitude": 6.181375399999999,
+      "longitude": -75.5955668,
+      "found": "Cra. 48 #72-15, La Esmeralda, Canalización, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "I.E. Simón Bolívar",
+      "query": null,
+      "latitude": 6.178833,
+      "longitude": -75.599083,
+      "found": "coordenadas fijadas a mano",
+      "precision": "MANUAL"
+    },
+    {
+      "name": "C.C. Itagüí (Calle 55)",
+      "query": "Calle 55 #50, Itagüí, Antioquia",
+      "latitude": 6.1740083,
+      "longitude": -75.6061314,
+      "found": "Cl. 55 # 50-90, Villa Paula, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Secretaría de Tránsito de Itagüí",
+      "query": "Secretaría de Movilidad Tránsito Itagüí",
+      "latitude": 6.1679987,
+      "longitude": -75.607726,
+      "found": "Secretaría de Movilidad de Itagüí - Principal — Cl. 50 #43-34, Los Naranjos, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Estación Itagüí",
+      "query": "Estación Itagüí Metro de Medellín",
+      "latitude": 6.163020899999999,
+      "longitude": -75.6063374,
+      "found": "Estación Metro Itagüí - Entrada Norte — Cra. 49 #50Sur-80, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Carrera 49 # 52-2",
+      "query": "Carrera 49 #52-2, Itagüí, Antioquia",
+      "latitude": 6.171791900000001,
+      "longitude": -75.60778429999999,
+      "found": "Cra. 49 #52-2, Los Naranjos, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Calle 65 con Carrera 45A",
+      "query": "Calle 65 #45A, Itagüí, Antioquia",
+      "latitude": 6.178266,
+      "longitude": -75.5975852,
+      "found": "Cl. 65 & Cra. 45A, La Esmeralda, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "GEOMETRIC_CENTER"
+    },
+    {
+      "name": "Capricentro",
+      "query": "Centro Comercial Capricentro Itagüí",
+      "latitude": 6.1786476,
+      "longitude": -75.5929646,
+      "found": "Centro Comercial Capricentro — Cra 42 #191, La Esmeralda, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Canalización (regreso)",
+      "query": "Carrera 48 #72-15, Itagüí, Antioquia",
+      "latitude": 6.181375399999999,
+      "longitude": -75.5955668,
+      "found": "Cra. 48 #72-15, La Esmeralda, Canalización, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Calle 72 (regreso)",
+      "query": "Carrera 50 con Calle 72, Itagüí, Antioquia",
+      "latitude": 6.1822884,
+      "longitude": -75.5969564,
+      "found": "Cl. 72 & Cra. 50, El Carmelo, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "GEOMETRIC_CENTER"
+    },
+    {
+      "name": "Carrera 50 # 75-1 (regreso)",
+      "query": "Carrera 50 #75-1, Itagüí, Antioquia",
+      "latitude": 6.184272699999999,
+      "longitude": -75.5953301,
+      "found": "Cra. 50 #75-1, El Carmelo, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Central Mayorista",
+      "query": "Calle 85 #50-1, Itagüí, Antioquia",
+      "latitude": 6.190264200000001,
+      "longitude": -75.59031039999999,
+      "found": "Cl. 85 #50-1, San Fernando, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    }
+  ],
+  "R1-1614": [
+    {
+      "name": "Carrera 64 (San Gabriel)",
+      "query": "Carrera 64 #25, Itagüí, Antioquia",
+      "latitude": 6.1682899,
+      "longitude": -75.6438192,
+      "found": "Cra 64 #25-01, Triana, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 70 # 28-1",
+      "query": "Carrera 70 #28-1, Itagüí, Antioquia",
+      "latitude": 6.1722103,
+      "longitude": -75.63963129999999,
+      "found": "Cra. 70 #28-1, San Gabriel, San Antonio de Prado, Medellín, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Calle 36 con Carrera 66",
+      "query": "Calle 36 #66, Itagüí, Antioquia",
+      "latitude": 6.1740311,
+      "longitude": -75.63195809999999,
+      "found": "Cl. 36 #66b106, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Calle 36 # 61-45",
+      "query": "Calle 36 #61-45, Itagüí, Antioquia",
+      "latitude": 6.1716197,
+      "longitude": -75.6281487,
+      "found": "Cl. 36 #61-45, Villalia, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Estadio de Itagüí",
+      "query": "Estadio Metropolitano Ciudad de Itagüí",
+      "latitude": 6.169355299999999,
+      "longitude": -75.6268147,
+      "found": "Estadio Ditaires — Cl. 36, Pilsen, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Calle 33 # 47-1",
+      "query": "Calle 33 #47-1, Itagüí, Antioquia",
+      "latitude": 6.164881500000001,
+      "longitude": -75.61965409999999,
+      "found": "Cl. 33 #47-1, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "C.C. Plaza Arrayanes",
+      "query": "Centro Comercial Plaza Arrayanes Itagüí",
+      "latitude": 6.1669963,
+      "longitude": -75.61920359999999,
+      "found": "Plaza Arrayanes — Cra. 50A #36-90, La Independencia, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Éxito Itagüí",
+      "query": "Éxito Itagüí Calle 39",
+      "latitude": 6.1690843,
+      "longitude": -75.6163782,
+      "found": "Éxito — Cra. 50A #41-42, Germania, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Carrera 49 # 42-4",
+      "query": "Carrera 49 #42-4, Itagüí, Antioquia",
+      "latitude": 6.1686849,
+      "longitude": -75.614172,
+      "found": "Cra. 49 #42:4, Germania, Medellín, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 49 # 44-2",
+      "query": "Carrera 49 #44-2, Itagüí, Antioquia",
+      "latitude": 6.169172499999999,
+      "longitude": -75.613361,
+      "found": "Cra. 49 #44-2, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Carrera 49 con Calle 48",
+      "query": "Carrera 49 #48, Itagüí, Antioquia",
+      "latitude": 6.170480899999999,
+      "longitude": -75.61075389999999,
+      "found": "Cra. 49 #48-15, Villa Paula, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 49 # 52-2",
+      "query": "Carrera 49 #52-2, Itagüí, Antioquia",
+      "latitude": 6.171791900000001,
+      "longitude": -75.60778429999999,
+      "found": "Cra. 49 #52-2, Los Naranjos, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Av. Simón Bolívar # 45-21",
+      "query": "Avenida Simón Bolívar #45-21, Itagüí, Antioquia",
+      "latitude": 6.1766397,
+      "longitude": -75.59779859999999,
+      "found": "Av. Simón Bolivar #45-21, La Esmeralda, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Calle 37 Sur # 48A (Viva Envigado)",
+      "query": "Calle 37 Sur #48A-1, Envigado, Antioquia",
+      "latitude": 6.173918,
+      "longitude": -75.5930727,
+      "found": "Cl. 37 Sur #48a-1, Zona 1, Envigado, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Parque Cultural Débora Arango",
+      "query": "Parque Cultural Débora Arango Envigado",
+      "latitude": 6.1722747,
+      "longitude": -75.5910947,
+      "found": "Debora Arango Cultural Park — Cl. 37 Sur # 45 B-27, Zona 8, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Parque de Envigado",
+      "query": "Parque Principal Marceliano Vélez Envigado",
+      "latitude": 6.170049,
+      "longitude": -75.5873738,
+      "found": "Envigado Main Park — Cra. 42 #37S-60, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Calle 37 Sur # 31-36",
+      "query": "Calle 37 Sur #31-36, Envigado, Antioquia",
+      "latitude": 6.166632,
+      "longitude": -75.5810427,
+      "found": "Cl. 37 Sur #31-36, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Clínica Santa Gertrudis",
+      "query": "Clínica Santa Gertrudis Envigado",
+      "latitude": 6.1685295,
+      "longitude": -75.5817728,
+      "found": "Clínica Santa Gertrudis — Dg. 33 #34c, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Iglesia San Mateo",
+      "query": "Parroquia San Mateo Envigado",
+      "latitude": 6.171067,
+      "longitude": -75.5821928,
+      "found": "Parroquia San Mateo — Tv. 34D Sur #32c-23, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Torres de Santa Bárbara",
+      "query": "Torres de Santa Bárbara Envigado",
+      "latitude": 6.1729400000000005,
+      "longitude": -75.58002359999999,
+      "found": "Torres de Santa Barbara — Dg. 31c #33a sur-130, Las Flores, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Diagonal 31C con Transversal 32C",
+      "query": "Diagonal 31C #32C, Envigado, Antioquia",
+      "latitude": 6.174682,
+      "longitude": -75.580371,
+      "found": "Dg. 31c # 32B-14, Las Flores, Envigado, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Calle 25 Sur (Quebrada Ayurá)",
+      "query": "Calle 25 Sur #46-230, Envigado, Antioquia",
+      "latitude": 6.1849038,
+      "longitude": -75.5822191,
+      "found": "Cl. 25 Sur #46-230, Zona 2, Envigado, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Calle 25A Sur # 44-1",
+      "query": "Calle 25A Sur #44-1, Envigado, Antioquia",
+      "latitude": 6.181972399999999,
+      "longitude": -75.5821107,
+      "found": "Cl 25A Sur #44-1, Zona 2, Envigado, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Colegio Teresiano",
+      "query": "Colegio Teresiano Envigado",
+      "latitude": 6.1812639,
+      "longitude": -75.5835349,
+      "found": "Colegio Teresiano de Envigado — Cl. 26 Sur #43a-30, Zona 2, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Santa Teresa",
+      "query": "Carrera 43A #26 Sur-50, Envigado, Antioquia",
+      "latitude": 6.1729897,
+      "longitude": -75.5869732,
+      "found": "Cra. 43A #26, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED",
+      "skipInPath": true
+    },
+    {
+      "name": "Otraparte",
+      "query": "Casa Museo Otraparte Envigado",
+      "latitude": 6.1792522,
+      "longitude": -75.5839678,
+      "found": "Casa Museo Otraparte — Avenida Fernando González, Zona Suroriental de Medellín (Poblado, Palmas, Cra. 43A #27A Sur - 11, Zona 2, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Comfama Envigado (Av. El Poblado)",
+      "query": "Comfama Envigado Avenida El Poblado",
+      "latitude": 6.171318599999999,
+      "longitude": -75.5858075,
+      "found": "Comfama Envigado — Cl. 35 Sur #41-51, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Calle 37 Sur # 42-26",
+      "query": "Calle 37 Sur #42-26, Envigado, Antioquia",
+      "latitude": 6.1706105,
+      "longitude": -75.5871319,
+      "found": "Cl. 37 Sur #42-26, Zona 9, Envigado, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Éxito Envigado",
+      "query": "Éxito Envigado",
+      "latitude": 6.1753076,
+      "longitude": -75.59217459999999,
+      "found": "Éxito Wow Envigado — Cra. 48, Zona 1, Envigado, Antioquia, Colombia",
+      "precision": "PLACE"
+    },
+    {
+      "name": "Calle 37 Sur # 46A-22 (Viva Envigado)",
+      "query": "Calle 37 Sur #46A-22, Envigado, Antioquia",
+      "latitude": 6.173265,
+      "longitude": -75.59135739999999,
+      "found": "Cl. 37 Sur #46a-22, Zona 2, Envigado, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 52 # 53-1",
+      "query": "Carrera 52 #53-1, Itagüí, Antioquia",
+      "latitude": 6.1744267,
+      "longitude": -75.6080593,
+      "found": "Cra. 52 #53-1, Villa Paula, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    },
+    {
+      "name": "Carrera 50A # 41-51",
+      "query": "Carrera 50A #41-51, Itagüí, Antioquia",
+      "latitude": 6.1697069,
+      "longitude": -75.61599919999999,
+      "found": "Cra. 50A #41-51, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 50A # 34-99",
+      "query": "Carrera 50A #34-99, Itagüí, Antioquia",
+      "latitude": 6.166468000000001,
+      "longitude": -75.6208429,
+      "found": "Carrera 50A # 34-99, Samaria, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 50A # 31-26",
+      "query": "Carrera 50A #31-26, Itagüí, Antioquia",
+      "latitude": 6.1636383,
+      "longitude": -75.6220258,
+      "found": "Cra. 50A #31-26, Camparola, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Estadio de Itagüí (Cl 36 Kr 57)",
+      "query": "Calle 36 #57, Itagüí, Antioquia",
+      "latitude": 6.1693337,
+      "longitude": -75.6259365,
+      "found": "Cl. 36 #57- 59, Pilsen, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Estadio de Itagüí (Cl 36 Kr 59)",
+      "query": "Calle 36 #59, Itagüí, Antioquia",
+      "latitude": 6.171092499999999,
+      "longitude": -75.62699599999999,
+      "found": "Cl. 36 #59-68, San Javier, Itagüí, Medellín, Antioquia, Colombia",
+      "precision": "ROOFTOP",
+      "skipInPath": true
+    },
+    {
+      "name": "Calle 36 con Carrera 66 (regreso)",
+      "query": "Calle 36 #66, Itagüí, Antioquia",
+      "latitude": 6.1740311,
+      "longitude": -75.63195809999999,
+      "found": "Cl. 36 #66b106, Itagüí, Itagüi, Antioquia, Colombia",
+      "precision": "ROOFTOP"
+    },
+    {
+      "name": "Carrera 70 # 28-1 (regreso)",
+      "query": "Carrera 70 #28-1, Itagüí, Antioquia",
+      "latitude": 6.1722103,
+      "longitude": -75.63963129999999,
+      "found": "Cra. 70 #28-1, San Gabriel, San Antonio de Prado, Medellín, Antioquia, Colombia",
+      "precision": "RANGE_INTERPOLATED"
+    }
+  ]
+}

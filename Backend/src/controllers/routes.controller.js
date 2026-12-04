@@ -6,6 +6,8 @@ import prisma from '../db/prisma.js';
 export const getRoutes = async (req, res) => {
   try {
     const routes = await prisma.routes.findMany({
+      // El recorrido (path) es pesado; solo se envía en el detalle de cada ruta
+      omit: { path: true },
       include: {
         _count: { select: { route_stops: true } }
       },
@@ -156,5 +158,58 @@ export const addStopToRoute = async (req, res) => {
     }
     console.error('Error al agregar parada a ruta:', error);
     res.status(500).json({ error: 'Error interno del servidor al agregar parada.' });
+  }
+};
+// GET /api/routes/:id/details
+// Paradas ordenadas + buses de la ruta con su posición actual
+export const getRouteDetails = async (req, res) => {
+  const routeId = parseInt(req.params.id);
+  if (Number.isNaN(routeId)) {
+    return res.status(400).json({ error: 'ID de ruta inválido.' });
+  }
+
+  try {
+    const route = await prisma.routes.findUnique({
+      where: { id: routeId },
+      include: {
+        route_stops: {
+          orderBy: { stop_order: 'asc' },
+          include: { stops: true },
+        },
+        bus_routes: {
+          include: {
+            buses: { include: { bus_current_location: true } },
+          },
+        },
+      },
+    });
+
+    if (!route) {
+      return res.status(404).json({ error: 'Ruta no encontrada.' });
+    }
+
+    // Number(): Prisma devuelve los Decimal como texto y el mapa necesita números
+    const stops = route.route_stops.map((rs) => ({
+      id: rs.stops.id,
+      name: rs.stops.name,
+      latitude: Number(rs.stops.latitude),
+      longitude: Number(rs.stops.longitude),
+      stop_order: rs.stop_order,
+    }));
+
+    // solo buses activos que ya hayan reportado posición
+    const buses = route.bus_routes
+      .filter((br) => br.buses.is_active !== false && br.buses.bus_current_location)
+      .map((br) => ({
+        id: br.buses.id,
+        plate: br.buses.plate,
+        latitude: Number(br.buses.bus_current_location.latitude),
+        longitude: Number(br.buses.bus_current_location.longitude),
+      }));
+
+    return res.status(200).json({ id: route.id, name: route.name, stops, buses });
+  } catch (error) {
+    console.error('[getRouteDetails]', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
   }
 };

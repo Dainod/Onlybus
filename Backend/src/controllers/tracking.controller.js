@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import cron from 'node-cron';
+import { emitBusLocation } from '../realtime/location.socket.js';
 
 const prisma = new PrismaClient();
 
@@ -20,6 +21,10 @@ export const receiveTracking = async (req, res) => {
 
     if (!device) {
       return res.status(404).json({ error: 'Dispositivo GPS no encontrado o inactivo.' });
+    }
+
+    if (!device.bus_id) {
+      return res.status(400).json({ error: 'El dispositivo GPS no tiene un bus asignado.' });
     }
 
     // 2. Insertar en el historial de tracking
@@ -52,6 +57,28 @@ export const receiveTracking = async (req, res) => {
         updated_at: new Date()
       }
     });
+
+    // 4. Avisar en vivo a los clientes suscritos a las rutas de este bus
+    try {
+      const busRoutes = await prisma.bus_routes.findMany({
+        where: { bus_id: device.bus_id },
+        select: { route_id: true }
+      });
+
+      emitBusLocation(
+        busRoutes.map((r) => r.route_id),
+        {
+          bus_id: device.bus_id,
+          latitude: Number(latitude),
+          longitude: Number(longitude),
+          speed: Number(speed || 0),
+          heading: Number(heading || 0),
+          updated_at: new Date().toISOString()
+        }
+      );
+    } catch (err) {
+      console.error('[receiveTracking] Error al emitir por socket:', err);
+    }
 
     return res.status(200).json({ ok: true, message: 'Ubicación actualizada correctamente.' });
   } catch (error) {

@@ -8,6 +8,7 @@ import busRoutes from './routes/buses.routes.js';
 import favoritesRoutes from './routes/favorites.routes.js';
 import alertsRoutes from './routes/alerts.routes.js';
 import trackingRoutes from './routes/tracking.routes.js';
+import feedbackRoutes from './routes/feedback.routes.js';
 import { startCleanupJob } from './controllers/tracking.controller.js';
 
 const app = express();
@@ -25,6 +26,7 @@ app.use('/api/stops', stopRoutes);
 app.use('/api/buses', busRoutes);
 app.use('/api/alerts', alertsRoutes);
 app.use('/api/tracking', trackingRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 // Job de limpieza automática de GPS
 startCleanupJob();
